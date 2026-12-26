@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>yany161.qd.je · 联系我</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Microsoft YaHei","PingFang SC",-apple-system,sans-serif;color:#14294c;background:#fff;min-height:100vh;display:flex;flex-direction:column}
+  a{text-decoration:none;color:inherit}
+  .topbar{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,5vw,80px);border-bottom:1px solid #eef2f7}
+  .site-name{font-size:24px;font-weight:800;letter-spacing:.04em;color:#086be5}
+  .site-name span{font-size:15px;font-weight:600;color:#365e91;margin-left:14px;letter-spacing:0}
+  .pill{padding:8px 16px;background:#eaf4ff;color:#174f8f;border:1px solid #d6e9ff;border-radius:999px;font-size:14px;font-weight:600}
+  main{flex:1;width:min(880px,92vw);margin:0 auto;padding:56px 0 40px}
+  h1{font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0}
+  .lead{color:#5b6b82;font-size:17px;line-height:1.7;margin:18px 0 36px}
+  .choices{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:640px){.choices{grid-template-columns:1fr}}
+  .choice{display:block;border:1px solid #dbe7f5;border-radius:16px;padding:26px 24px;background:#fbfdff;cursor:pointer;transition:.15s}
+  .choice:hover{border-color:#086be5;box-shadow:0 8px 24px rgba(8,107,229,.12)}
+  .num{font-size:13px;font-weight:700;color:#086be5;letter-spacing:.1em}
+  .choice h2{font-size:22px;margin:10px 0 6px}
+  .choice p{color:#5b6b82;font-size:14px;margin:0;line-height:1.6}
+  .arrow{float:right;color:#086be5;font-size:20px}
+  footer{padding:22px;text-align:center;color:#8a97a8;font-size:13px;border-top:1px solid #eef2f7}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="site-name">YANY161<span>联系我</span></div>
+  <div class="pill">微信 yany161</div>
+</header>
+<main>
+  <!-- 大标题和介绍改这里 -->
+  <h1>有事找我，<br>从这里开始</h1>
+  <p class="lead">手机维修、远程协助，添加微信联系我；需要的工具和文件在网盘里。</p>
+
+  <div class="choices">
+    <!-- 微信号改这里：把 yany161 换成你的微信号（下面 script 里也要改） -->
+    <div class="choice" onclick="copyWechat()">
+      <span class="arrow">↗</span>
+      <div class="num">01</div>
+      <h2>添加微信</h2>
+      <p>点这里复制微信号 yany161，打开微信粘贴添加</p>
+    </div>
+    <!-- 网盘链接改这里：把 # 换成你的网盘分享链接 -->
+    <a class="choice" href="#" target="_blank" rel="noopener">
+      <span class="arrow">↗</span>
+      <div class="num">02</div>
+      <h2>进入网盘</h2>
+      <p>工具和文件都在这里，点开直接下载</p>
+    </a>
+  </div>
+</main>
+<footer>yany161.qd.je · 微信 yany161</footer>
+<script>
+function copyWechat(){
+  var id = "yany161"; // 微信号改这里
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(id).then(function(){ alert("微信号已复制：" + id); });
+  } else { prompt("复制这个微信号：", id); }
+}
+</script>
+</body>
+</html>
