@@ -45,59 +45,66 @@
       <h2>添加微信</h2>
       <p>点这里复制微信号 yany161，打开微信粘贴添加</p>
     </div>
-    <!-- ===== 按钮2：太极工具，链接在 href 里 ===== -->
+    <!-- ===== 按钮2：远程协助 ToDesk，自动识别系统下载对应安装包，链接在下面 script 的 downloadTodesk 里改 ===== -->
+    <div class="choice" onclick="downloadTodesk()">
+      <span class="arrow">↓</span>
+      <div class="num">02</div>
+      <h2>远程协助 ToDesk</h2>
+      <p id="todesk-tip">点这里自动识别你的系统，下载对应的 ToDesk 安装包，装好把设备代码发我</p>
+    </div>
+    <!-- ===== 按钮3：太极工具，链接在 href 里 ===== -->
     <a class="choice" href="https://guder.lanzoub.com/b00b3wvprg?w1" target="_blank" rel="noopener">
       <span class="arrow">↗</span>
-      <div class="num">02</div>
+      <div class="num">03</div>
       <h2>太极工具</h2>
       <p>点开下载</p>
     </a>
     <!-- ===== 按钮3：熊猫pad，链接在 href 里 ===== -->
     <a class="choice" href="https://share.feijipan.com/s/z237PBpA" target="_blank" rel="noopener">
       <span class="arrow">↗</span>
-      <div class="num">03</div>
+      <div class="num">04</div>
       <h2>熊猫pad</h2>
       <p>点开下载</p>
     </a>
     <!-- ===== 按钮4：MIX监莫机，链接在 href 里 ===== -->
     <a class="choice" href="https://docs.qq.com/doc/p/45ab7f373ac6cd73d1e5019b6eaabaf81e884460" target="_blank" rel="noopener">
       <span class="arrow">↗</span>
-      <div class="num">04</div>
+      <div class="num">05</div>
       <h2>MIX监莫机</h2>
       <p>点开下载</p>
     </a>
     <!-- ===== 按钮5：iPadPro 1-2代 1-4代，链接在 href 里 ===== -->
     <a class="choice" href="https://wwaml.lanzoul.com/iSBxu4krxaej" target="_blank" rel="noopener">
       <span class="arrow">↗</span>
-      <div class="num">05</div>
+      <div class="num">06</div>
       <h2>iPadPro 1-2代 1-4代</h2>
       <p>密码：gpnc</p>
     </a>
     <!-- ===== 按钮6：安卓抹除工具🛠️，链接在 href 里 ===== -->
     <a class="choice" href="https://wwaml.lanzoul.com/i6AIF4jg43wj" target="_blank" rel="noopener">
       <span class="arrow">↗</span>
-      <div class="num">06</div>
+      <div class="num">07</div>
       <h2>安卓抹除工具🛠️</h2>
       <p>点开下载</p>
     </a>
     <!-- ===== 按钮7：rp2350专用固件，链接在 href 里 ===== -->
     <a class="choice" href="https://wwaml.lanzoul.com/iIA094jfwaij" target="_blank" rel="noopener">
       <span class="arrow">↗</span>
-      <div class="num">07</div>
+      <div class="num">08</div>
       <h2>rp2350专用固件</h2>
       <p>点开下载</p>
     </a>
     <!-- ===== 按钮8：rp2350 太极固件，链接在 href 里 ===== -->
     <a class="choice" href="https://wwaml.lanzoul.com/itbov4jfs6wf" target="_blank" rel="noopener">
       <span class="arrow">↗</span>
-      <div class="num">08</div>
+      <div class="num">09</div>
       <h2>rp2350 太极固件</h2>
       <p>密码：4ib0</p>
     </a>
     <!-- ===== 按钮9：Mac抹除工具，链接在 href 里 ===== -->
     <a class="choice" href="https://wwaml.lanzoul.com/ip50x4hqz59c" target="_blank" rel="noopener">
       <span class="arrow">↗</span>
-      <div class="num">09</div>
+      <div class="num">10</div>
       <h2>Mac抹除工具</h2>
       <p>点开下载</p>
     </a>
@@ -111,6 +118,27 @@ function copyWechat(){
     navigator.clipboard.writeText(id).then(function(){ alert("微信号已复制：" + id); });
   } else { prompt("复制这个微信号：", id); }
 }
+
+function downloadTodesk(){
+  var ua = navigator.userAgent;
+  var url, name;
+  if (/iPhone|iPad|iPod/i.test(ua)) { url = "https://apps.apple.com/cn/app/id1519407428"; name = "iOS 版（跳转 App Store）"; }
+  else if (/Android/i.test(ua)) { url = "https://dl.todesk.com/android/ToDesk_5.5.1.0.apk"; name = "安卓版"; }
+  else if (/Macintosh|Mac OS X/i.test(ua)) { url = "https://dl.todesk.com/official/ToDesk_Installer.dmg"; name = "Mac 版"; }
+  else if (/Linux/i.test(ua)) { url = "https://dl.todesk.com/linux/todesk-v5.2.4.0-amd64.deb"; name = "Linux 版"; }
+  else { url = "https://dl.todesk.com/windows/ToDesk_Lite_x64.exe"; name = "Windows 版"; }
+  alert("正在下载 ToDesk " + name + "，装好后把设备代码和密码发我");
+  window.location.href = url;
+}
+// 打开页面就显示识别到的系统
+(function(){
+  var ua = navigator.userAgent, sys = "Windows";
+  if (/iPhone|iPad|iPod/i.test(ua)) sys = "iPhone/iPad";
+  else if (/Android/i.test(ua)) sys = "安卓";
+  else if (/Macintosh|Mac OS X/i.test(ua)) sys = "Mac";
+  else if (/Linux/i.test(ua)) sys = "Linux";
+  document.getElementById("todesk-tip").textContent = "已识别你的系统：" + sys + "，点这里下载对应的 ToDesk，装好把设备代码发我";
+})();
 </script>
 </body>
 </html>
