@@ -16,14 +16,12 @@
   h1{font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0}
   .lead{color:#5b6b82;font-size:17px;line-height:1.7;margin:18px 0 36px}
   .choices{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-  @media(max-width:900px){.choices{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:560px){.choices{grid-template-columns:repeat(2,1fr)}}
   .choice{display:block;border:1px solid #dbe7f5;border-radius:14px;padding:18px 16px;background:#fbfdff;cursor:pointer;transition:.15s}
   .choice:hover{border-color:#086be5;box-shadow:0 8px 24px rgba(8,107,229,.12)}
   .num{font-size:13px;font-weight:700;color:#086be5;letter-spacing:.1em}
   .choice h2{font-size:17px;margin:8px 0 6px;word-break:break-all}
   .choice p{color:#5b6b82;font-size:14px;margin:0;line-height:1.6}
-  .arrow{float:right;color:#086be5;font-size:20px}
+  .arrow{display:none}
   footer{padding:22px;text-align:center;color:#8a97a8;font-size:13px;border-top:1px solid #eef2f7}
 </style>
 </head>
@@ -34,9 +32,8 @@
 </header>
 <main>
   <!-- 大标题和介绍改这里 -->
-  <h1>颜源<br>物主锁配置锁屏幕锁
-    <br>远程干</h1>
-  <p class="lead">远程协助监管锁 物主锁添加微信联系</p>
+  <h1>颜源<br>远程协助监管锁</h1>
+  <p class="lead"> 物主锁添加微信联系</p>
 
   <div class="choices">
     <!-- ===== 按钮1：添加微信 ===== -->
@@ -51,6 +48,7 @@
     <div class="choice" onclick="downloadTodesk()">
       <span class="arrow">↓</span>
       <div class="num">02</div>
+      <img src="todesk.png" style="width:72px;border-radius:12px">
       <h2>远程协助 ToDesk</h2>
       <p id="todesk-tip">点这里自动识别你的系统，下载对应的 ToDesk 安装包，装好把设备代码发我</p>
     </div>
@@ -58,22 +56,22 @@
     <a class="choice" href="https://guder.lanzoub.com/b00b3wvprg?w1" target="_blank" rel="noopener">
       <span class="arrow">↗</span>
       <div class="num">03</div>
-      <h2>太极工具</h2>
-      <p>点开下载</p>
+      <img src="tj.png" style="width:72px;border-radius:12px">
+      <h2>太极工具</h2>     
     </a>
     <!-- ===== 按钮3：熊猫pad，链接在 href 里 ===== -->
     <a class="choice" href="https://share.feijipan.com/s/z237PBpA" target="_blank" rel="noopener">
       <span class="arrow">↗</span>
       <div class="num">04</div>
+     <img src="xm.png" style="width:72px;border-radius:12px">
       <h2>熊猫pad</h2>
-      <p>点开下载</p>
     </a>
     <!-- ===== 按钮4：MIX监莫机，链接在 href 里 ===== -->
     <a class="choice" href="https://docs.qq.com/doc/p/45ab7f373ac6cd73d1e5019b6eaabaf81e884460" target="_blank" rel="noopener">
       <span class="arrow">↗</span>
       <div class="num">05</div>
+      <img src="jg.png" style="width:72px;border-radius:12px">
       <h2>MIX监莫机</h2>
-      <p>点开下载</p>
     </a>
     <!-- ===== 按钮5：iPadPro 1-2代 1-4代，链接在 href 里 ===== -->
     <a class="choice" href="https://wwaml.lanzoul.com/iSBxu4krxaej" target="_blank" rel="noopener">
@@ -86,15 +84,13 @@
     <a class="choice" href="https://wwaml.lanzoul.com/i6AIF4jg43wj" target="_blank" rel="noopener">
       <span class="arrow">↗</span>
       <div class="num">07</div>
-      <h2>安卓抹除工具🛠️</h2>
-      <p>点开下载</p>
+      <h2>安卓抹除工具🛠️</h2> 
     </a>
 <!-- ===== 按钮7：rp2350专用固件，链接在 href 里 ===== -->
     <a class="choice" href="https://wwaml.lanzoul.com/iIA094jfwaij" target="_blank" rel="noopener">
       <span class="arrow">↗</span>
       <div class="num">08</div>
       <h2>rp2350专用固件</h2>
-      <p>点开下载</p>
     </a>
     <!-- ===== 按钮8：rp2350 太极固件，链接在 href 里 ===== -->
     <a class="choice" href="https://wwaml.lanzoul.com/itbov4jfs6wf" target="_blank" rel="noopener">
@@ -108,14 +104,12 @@
       <span class="arrow">↗</span>
       <div class="num">10</div>
       <h2>Mac抹除工具</h2>
-      <p>点开下载</p>
     </a>
     <!-- ===== 按钮11：Bok-hack A12，链接在 href 里 ===== -->
     <a class="choice" href="https://share.feijipan.com/s/lBVrBrNJ" target="_blank" rel="noopener">
       <span class="arrow">↗</span>
       <div class="num">11</div>
       <h2>Bok-hack A12</h2>
-      <p>点开下载</p>
     </a>
     <!-- ===== 按钮12：颜源ID win，链接在 href 里 ===== -->
     <a class="choice" href="https://wwaml.lanzoul.com/imi0I4hwlenc" target="_blank" rel="noopener">
@@ -129,11 +123,10 @@
       <span class="arrow">↗</span>
       <div class="num">13</div>
       <h2>监管 win</h2>
-      <p>点击开始下载</p>
      </a>
   </div>
 </main>
-<footer>yany161.qd.je · 微信 yany161</footer>
+<footer>远程服务· 微信 yany161</footer>
 <script>
 function copyWechat(){
   var id = "yany161"; // 微信号改这里
